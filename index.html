@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>KIEN - Fan Support</title>
   <!-- CẤU HÌNH ẢNH PREVIEW KHI CHIA SẺ LINK (FACEBOOK, ZALO, MESSENGER, THREADS) -->
   <meta property="og:type" content="website">
@@ -20,38 +20,44 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-- {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
-    html {
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
       scroll-behavior: smooth;
-    }
-    body {
       background-color: #0b1118;
       color: #E2E8F0;
       font-family: 'Syne', sans-serif;
+    }
+    body {
       display: flex;
       justify-content: center;
       min-height: 100vh;
-      overflow-x: hidden;
     }
     .mono {
       font-family: 'Space Grotesk', sans-serif;
     }
     .mobile-container {
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       min-height: 100vh;
       background: radial-gradient(circle at 50% 18%, #2d3748 0%, #17202c 50%, #0d131a 100%);
       position: relative;
       padding-bottom: 70px;
       overflow-x: hidden;
-      border-left: 1px solid rgba(203, 213, 225, 0.2);
-      border-right: 1px solid rgba(203, 213, 225, 0.2);
-      box-shadow: 0 0 35px rgba(148, 163, 184, 0.12);
+    }
+    @media (min-width: 431px) {
+      .mobile-container {
+        border-left: 1px solid rgba(203, 213, 225, 0.2);
+        border-right: 1px solid rgba(203, 213, 225, 0.2);
+        box-shadow: 0 0 35px rgba(148, 163, 184, 0.12);
+      }
     }
     #snowCanvas {
       position: fixed;
@@ -59,7 +65,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       height: 100%;
       pointer-events: none;
       z-index: 80;
@@ -132,7 +138,8 @@
     .drawer {
       position: fixed;
       top: 0;
-      right: -300px;
+      right: 0;
+      transform: translateX(100%);
       width: 280px;
       height: 100%;
       background: #091322;
@@ -141,11 +148,11 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
-      transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 99;
     }
     .drawer.open {
-      right: 0;
+      transform: translateX(0);
     }
     .close-btn {
       align-self: flex-end;
@@ -343,6 +350,7 @@
     }
     .disco-info {
       flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -962,7 +970,7 @@
       border-top-left-radius: 24px;
       border-top-right-radius: 24px;
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       max-height: 85vh;
       overflow-y: auto;
       padding: 24px 20px 40px;
@@ -1249,7 +1257,7 @@
             <div class="disco-links mono">
               <a href="https://youtu.be/0rir9IOSqyE?si=FCPYQidg8HX2zvQD" target="_blank" rel="noopener noreferrer" class="disco-link">YouTube ↗</a>
               <a href="https://open.spotify.com/track/0PT4uhGbGba6QNSl2CPVMG?si=KnXNVTvzRnyAGCI3QDFW4w&utm_source=copy-link" target="_blank" rel="noopener noreferrer" class="disco-link">Spotify ↗</a>
-              <a href="https://www.nhaccuatui.com/song/vASJzzf6r40J" target="_blank" rel="noopener noreferrer" class="disco-link">NCT ↗</a>
+              <a href="https://www.nhaccuatui.com/song/vASJzzf6r40J" target="_blank" rel="noopener noreferrer" class="disco-link">Nhaccuatui ↗</a>
               <a href="https://zingmp3.vn/album/BABY-LA-TINH-YEU-Single-KIEN/nztGHG0b4LIH.html" target="_blank" rel="noopener noreferrer" class="disco-link">ZingMP3 ↗</a>
             </div>
           </div>
@@ -1649,13 +1657,11 @@
       }
     }
 
-    /* NHẠC NỀN YOUTUBE CẮT ĐOẠN (2:15 - 2:40) */
-    const YT_VIDEO_ID = 'KnrtgYvM-kA';
-    const START_TIME = 135; // 2:15
-    const END_TIME = 160;   // 2:40
+    /* NHẠC NỀN YOUTUBE - BABY LÀ TÌNH YÊU (TỪ 1:04 ĐẾN HẾT) */
+    const YT_VIDEO_ID = '0rir9IOSqyE';
+    const START_TIME = 64; // 1:04
     let player;
     let isPlaying = false;
-    let checkTimeInterval;
     const musicBtn = document.getElementById('musicBtn');
 
     const tag = document.createElement('script');
@@ -1671,8 +1677,7 @@
         playerVars: { 
           autoplay: 0, 
           playsinline: 1,
-          start: START_TIME,
-          end: END_TIME
+          start: START_TIME
         },
         events: { 
           'onReady': onPlayerReady,
@@ -1687,7 +1692,6 @@
           player.seekTo(START_TIME, true);
           player.playVideo();
           isPlaying = true;
-          startLoopCheck();
           if (musicBtn) {
             musicBtn.classList.add('playing');
             musicBtn.innerText = '🎵';
@@ -1707,34 +1711,22 @@
       }
     }
 
-    function startLoopCheck() {
-      clearInterval(checkTimeInterval);
-      checkTimeInterval = setInterval(() => {
-        if (player && player.getCurrentTime && isPlaying) {
-          const current = player.getCurrentTime();
-          if (current >= END_TIME || current < START_TIME - 1) {
-            player.seekTo(START_TIME, true);
-          }
-        }
-      }, 500);
-    }
-
     function toggleAudio(e) {
       if (e) { e.stopPropagation(); e.preventDefault(); }
       if (!player || !player.playVideo) return;
       if (isPlaying) {
         player.pauseVideo();
         isPlaying = false;
-        clearInterval(checkTimeInterval);
         if (musicBtn) {
           musicBtn.classList.remove('playing');
           musicBtn.innerText = '🔇';
         }
       } else {
-        player.seekTo(START_TIME, true);
+        if (player.getCurrentTime && player.getCurrentTime() < START_TIME) {
+          player.seekTo(START_TIME, true);
+        }
         player.playVideo();
         isPlaying = true;
-        startLoopCheck();
         if (musicBtn) {
           musicBtn.classList.add('playing');
           musicBtn.innerText = '🎵';
@@ -1747,11 +1739,11 @@
       const canvas = document.getElementById('snowCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let width = canvas.width = window.innerWidth > 420 ? 420 : window.innerWidth;
+      let width = canvas.width = Math.min(window.innerWidth, 430);
       let height = canvas.height = window.innerHeight;
 
       window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth > 420 ? 420 : window.innerWidth;
+        width = canvas.width = Math.min(window.innerWidth, 430);
         height = canvas.height = window.innerHeight;
       });
 
